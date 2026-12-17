@@ -1,32 +1,45 @@
 # Clinic Appointment Management System
 
-The supplied Java console project is at the repository root. The production source and Maven configuration are unchanged. The test classes are starting points. No graded tests or performance measurements are included.
+Everyone works directly on `main`. Each person has two deliverables.
 
-## Start here
+1. Push your own code and assigned evidence to `main`.
+2. Enter your findings in your sections of the shared private Word document.
 
-Use JDK 17 and Maven 3.9.x. Run these commands from the project root after cloning. Replace the branch name with the one in your row.
+Use JDK 17, Maven 3.9.x and Bash or Git Bash. Clone once and run commands from the repository root.
 
 ```sh
+git clone https://github.com/0x3mr/smoke-test.git
+cd smoke-test
 git switch main
-git pull --ff-only
-git switch -c test/booking
-java -version
-mvn -version
-mvn clean test
-java -cp target/classes clinic.Main
+git pull --ff-only origin main
 ```
 
-The baseline has zero test methods. Check the executed count after adding tests. Use `mvn -Dtest=BookingTest test` to run one class.
+| Area | Files you own under src/test/java/clinic | Other files you own | Word sections |
+|---|---|---|---|
+| Booking | BookingTest.java | evidence/surefire and evidence/jacoco | Setup, 2.1 lists and booking, 2.3, 3, 6 |
+| Changes | ChangesTest.java and RepositoryInteractionTest.java | — | 2.1 cancellation and rescheduling, 2.2 |
+| Lifecycle | LifecycleTest.java and MutationRegressionTest.java | evidence/pit-baseline and evidence/pit-final | 2.1 confirmation through completion, 4 |
+| Console | ConsoleTest.java | performance/Clinic.jmx and evidence/jmeter | 5 |
 
-| Branch | Files under src/test/java/clinic | Work |
-|---|---|---|
-| test/booking | BookingTest | R1–6, doctor list and patient history, integration |
-| test/changes | ChangesTest, RepositoryInteractionTest | R7–11, repository mocking and verification |
-| test/lifecycle | LifecycleTest | R12–15, PIT baseline and retest |
-| test/console | ConsoleTest, performance/Clinic.jmx | Console, JaCoCo and JMeter |
+Use the existing ClinicFixture. Leave shared files, production source and the POM unchanged. Keep the Word file and student details private. The team guide has the exact commands per person.
 
-Use the private team guide for assignments. Open a pull request with the scenario IDs, command, results and any defects. Keep student information and the submission report outside this public repository.
+## Push your own files
 
-## Evidence
+Run your tests first. Stage only the paths you own. Example for the changes area.
 
-After merging the first suite, run `mvn clean test` and then `mvn org.pitest:pitest-maven:mutationCoverage`. Archive the baseline before improving assertions. Repeat on the final revision. See [evidence instructions](evidence/README.md) and the [JMeter starter](performance/README.md).
+```sh
+git add src/test/java/clinic/ChangesTest.java src/test/java/clinic/RepositoryInteractionTest.java
+git commit -m "Test appointment changes and repository interactions"
+git pull --rebase origin main
+git push origin main
+```
+
+If someone pushes first, repeat the last two commands. Never force push. If a rebase conflicts, use `git rebase --abort` and check the affected file with its owner.
+
+## Timing in Cairo
+
+- **18 December, 2 PM** — Push the first working tests. Console performance work can run independently.
+- **18 December, 8 PM** — Lifecycle finishes [PIT](evidence/README.md) and pushes any additional tests. Test code is then final.
+- **19 December, noon** — Booking publishes final counts and coverage. Everyone finishes their own Word entries. The course deadline is 11:59 PM.
+
+Use [the evidence commands](evidence/README.md) and [JMeter instructions](performance/README.md). Only contact someone if a blocker affects their files or a deadline.

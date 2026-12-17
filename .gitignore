@@ -42,5 +42,5 @@ build/
 *.jtl
 *.docx
 *.zip
-/evidence/*
-!/evidence/README.md
+!/evidence/jmeter/results.jtl
+/evidence/surefire/*.xml

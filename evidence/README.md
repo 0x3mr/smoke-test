@@ -1,13 +1,14 @@
-# Local evidence folder
+# Evidence
 
-Copy whole report directories here before running Maven clean. Keep the original HTML assets and relative links. These outputs are ignored by Git. Collect them from the machine that ran the suite for the final submission archive.
+Run from the repository root in Bash or Git Bash. The helper copies reports into the assigned folders. Commit only your own paths. Keep raw Maven XML private because it can include local system properties.
 
-| Source | Destination |
-|---|---|
-| target/surefire-reports | surefire/ |
-| target/site/jacoco | jacoco/ |
-| target/pit-reports directory containing index.html, first run | pit-baseline/ |
-| Same directory after addressing survivors | pit-final/ |
-| JMeter raw samples and HTML output | jmeter/results.jtl and jmeter/dashboard/ |
+| Owner | When | Command | Output in evidence/ |
+|---|---|---|---|
+| Lifecycle | After pulling the first suite | `bash collect.sh pit-baseline` | pit-baseline/ |
+| Lifecycle | After improving tests locally | `bash collect.sh pit-final` | pit-final/ |
+| Booking | After pulling the final tests | `bash collect.sh coverage` | surefire/ and jacoco/ |
+| Console | Independently after implementing the sampler | `bash collect.sh jmeter` | jmeter/results.jtl and jmeter/dashboard/ |
 
-Record the commit, tool versions and workload for each run. Check each HTML index from the extracted archive. A GitHub source download alone omits these results.
+Open index.html in each generated HTML folder. Use the Surefire text summaries for the counts. The helper refuses to overwrite previous output. For a deliberate rerun, move the relevant output folder outside the repository first. Keep the original PIT baseline.
+
+If a test fails, Maven stops. Inspect the failure before collecting results. Document genuine defects in Word and keep the original behavior visible.
