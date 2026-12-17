@@ -1,45 +1,30 @@
 # Clinic Appointment Management System
 
-Everyone works directly on `main`. Each person has two deliverables.
+A Java console application for viewing doctors and managing patient appointments. The menu supports booking, confirmation, rescheduling, cancellation, check-in and completion.
 
-1. Push your own code and assigned evidence to `main`.
-2. Enter your findings in your sections of the shared private Word document.
+The application stores appointments in memory. Each session starts with a predefined list of doctors and an empty appointment history.
 
-Use JDK 17, Maven 3.9.x and Bash or Git Bash. Clone once and run commands from the repository root.
+**Status** — In development. The console application runs locally. Automated tests and the performance plan are in progress.
+
+## Run locally
+
+Install JDK 17 and Apache Maven 3.9.x. Check that `mvn -version` shows Java 17.
 
 ```sh
 git clone https://github.com/0x3mr/smoke-test.git
 cd smoke-test
-git switch main
-git pull --ff-only origin main
+mvn clean compile
+java -cp target/classes clinic.Main
 ```
 
-| Area | Files you own under src/test/java/clinic | Other files you own | Word sections |
-|---|---|---|---|
-| Booking | BookingTest.java | evidence/surefire and evidence/jacoco | Setup, 2.1 lists and booking, 2.3, 3, 6 |
-| Changes | ChangesTest.java and RepositoryInteractionTest.java | — | 2.1 cancellation and rescheduling, 2.2 |
-| Lifecycle | LifecycleTest.java and MutationRegressionTest.java | evidence/pit-baseline and evidence/pit-final | 2.1 confirmation through completion, 4 |
-| Console | ConsoleTest.java | performance/Clinic.jmx and evidence/jmeter | 5 |
+Choose `1` to list doctors or `2` to book an appointment. Enter a future date and time in `yyyy-MM-ddTHH:mm` format. Choose `0` to exit.
 
-Use the existing ClinicFixture. Leave shared files, production source and the POM unchanged. Keep the Word file and student details private. The team guide has the exact commands per person.
+## Development
 
-## Push your own files
+Open `pom.xml` as a Maven project in your IDE. The application entry point is `clinic.Main`.
 
-Run your tests first. Stage only the paths you own. Example for the changes area.
+- `src/main/java/clinic/` contains the models, in-memory repositories, appointment service and console interface.
+- `src/test/java/clinic/` contains the JUnit and Mockito test setup.
+- [performance/](performance/README.md) contains the Apache JMeter plan.
 
-```sh
-git add src/test/java/clinic/ChangesTest.java src/test/java/clinic/RepositoryInteractionTest.java
-git commit -m "Test appointment changes and repository interactions"
-git pull --rebase origin main
-git push origin main
-```
-
-If someone pushes first, repeat the last two commands. Never force push. If a rebase conflicts, use `git rebase --abort` and check the affected file with its owner.
-
-## Timing in Cairo
-
-- **18 December, 2 PM** — Push the first working tests. Console performance work can run independently.
-- **18 December, 8 PM** — Lifecycle finishes [PIT](evidence/README.md) and pushes any additional tests. Test code is then final.
-- **19 December, noon** — Booking publishes final counts and coverage. Everyone finishes their own Word entries. The course deadline is 11:59 PM.
-
-Use [the evidence commands](evidence/README.md) and [JMeter instructions](performance/README.md). Only contact someone if a blocker affects their files or a deadline.
+Run `mvn clean test` from the project root to execute available tests. See [test reports](evidence/README.md) for coverage and mutation testing commands.

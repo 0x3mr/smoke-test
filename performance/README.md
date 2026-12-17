@@ -1,12 +1,16 @@
-# Console owner · JMeter 5.6.3
+# Performance testing
 
-Edit only Clinic.jmx in this directory. Replace the deliberate exception in the Groovy sampler with an isolated booking, confirmation and history lookup. Check the returned state. Count failures. The starter stops on error, so choose the error policy deliberately.
+The Apache JMeter 5.6.3 plan calls the Java appointment service in process. The Groovy sampler is under development and currently raises a placeholder exception.
 
-From the repository root, smoke-test one iteration using Bash or Git Bash.
+## Local setup
+
+Install JMeter and add its `bin` directory to your PATH. Open `Clinic.jmx` in JMeter to edit the sampler.
+
+For a single iteration, run these commands from the repository root using Bash or Git Bash.
 
 ```sh
 mvn clean compile
 jmeter -n -t performance/Clinic.jmx "-Juser.classpath=$PWD/target/classes" -Jusers=1 -Jloops=1 -Jramp=0 -l target/smoke.jtl
 ```
 
-After one successful sample, run `bash collect.sh jmeter`. Defaults are four users, a two-second ramp and 250 loops per user. Check the actual sample count, errors, mean, p95 and throughput. Put results in section 5 of the shared Word report. Push Clinic.jmx and evidence/jmeter together.
+The default plan uses four users, a two-second ramp-up and 250 iterations per user. Once the sampler is implemented, run `bash collect.sh jmeter` to generate the [performance report](../evidence/README.md).

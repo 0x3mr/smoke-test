@@ -1,14 +1,14 @@
-# Evidence
+# Test reports
 
-Run from the repository root in Bash or Git Bash. The helper copies reports into the assigned folders. Commit only your own paths. Keep raw Maven XML private because it can include local system properties.
+Run these commands from the repository root using Bash or Git Bash.
 
-| Owner | When | Command | Output in evidence/ |
-|---|---|---|---|
-| Lifecycle | After pulling the first suite | `bash collect.sh pit-baseline` | pit-baseline/ |
-| Lifecycle | After improving tests locally | `bash collect.sh pit-final` | pit-final/ |
-| Booking | After pulling the final tests | `bash collect.sh coverage` | surefire/ and jacoco/ |
-| Console | Independently after implementing the sampler | `bash collect.sh jmeter` | jmeter/results.jtl and jmeter/dashboard/ |
+| Command | Output under `evidence/` |
+| --- | --- |
+| `bash collect.sh coverage` | Surefire summaries in `surefire/` and JaCoCo coverage in `jacoco/` |
+| `bash collect.sh pit-baseline` | Initial PIT report in `pit-baseline/` |
+| `bash collect.sh pit-final` | Follow-up PIT report in `pit-final/` |
+| `bash collect.sh jmeter` | Raw samples and dashboard in `jmeter/` |
 
-Open index.html in each generated HTML folder. Use the Surefire text summaries for the counts. The helper refuses to overwrite previous output. For a deliberate rerun, move the relevant output folder outside the repository first. Keep the original PIT baseline.
+Coverage and mutation reports require executable tests. The performance report requires a working [JMeter plan](../performance/README.md).
 
-If a test fails, Maven stops. Inspect the failure before collecting results. Document genuine defects in Word and keep the original behavior visible.
+Open each report’s `index.html` in a browser. The script preserves existing output. Move the corresponding directory before repeating a run.
