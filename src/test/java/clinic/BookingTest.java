@@ -39,4 +39,30 @@ class BookingTest extends ClinicFixture {
         assertEquals("Doctor is currently unavailable", unavailable.getMessage());
         assertTrue(appointments.findAll().isEmpty());
     }
+
+    @Test
+    void requiresTimeStrictlyAfterNow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> service.bookAppointment(10, 1, now.minusSeconds(1)));
+        assertThrows(IllegalArgumentException.class, () -> service.bookAppointment(10, 1, now));
+
+        Appointment booking = service.bookAppointment(10, 1, now.plusSeconds(1));
+        assertEquals(now.plusSeconds(1), booking.getDateTime());
+    }
+
+    @Test
+    void limitsPatientToThreeActiveBookingsAndFreesSlotAfterCancellation() {
+        Appointment first = service.bookAppointment(10, 1, slot);
+        service.bookAppointment(10, 1, slot.plusHours(1));
+        service.bookAppointment(10, 1, slot.plusHours(2));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.bookAppointment(10, 1, slot.plusHours(3)));
+        assertEquals(3, service.getPatientAppointments(10).size());
+
+        service.cancelAppointment(first.getId());
+        Appointment replacement = service.bookAppointment(10, 1, slot);
+        assertTrue(replacement.isActive());
+        assertNotEquals(first.getId(), replacement.getId());
+    }
 }
