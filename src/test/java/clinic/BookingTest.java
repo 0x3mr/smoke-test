@@ -81,4 +81,40 @@ class BookingTest extends ClinicFixture {
         assertThrows(IllegalArgumentException.class, () -> service.bookAppointment(10, 2, slot));
         assertEquals(1, service.getPatientAppointments(10).size());
     }
+
+    @Test
+    void listsDoctorDetailsAndAvailability() {
+        var list = doctors.findAll();
+
+        assertEquals(4, list.size());
+        var sara = doctors.findById(1);
+        assertTrue(list.contains(sara));
+        assertEquals(1, sara.getId());
+        assertEquals("Sara", sara.getName());
+        assertEquals("Cardiology", sara.getSpecialty());
+        assertTrue(sara.isAvailable());
+        assertFalse(doctors.findById(4).isAvailable());
+    }
+
+    @Test
+    void returnsOnlyTheRequestedPatientsAppointments() {
+        Appointment first = service.bookAppointment(10, 1, slot);
+        service.bookAppointment(20, 2, slot);
+        Appointment second = service.bookAppointment(10, 2, slot.plusHours(1));
+
+        var history = service.getPatientAppointments(10);
+        assertEquals(2, history.size());
+        assertTrue(history.contains(first));
+        assertTrue(history.contains(second));
+        assertTrue(service.getPatientAppointments(30).isEmpty());
+    }
+
+    @Test
+    void rejectsInvalidAndMissingLookups() {
+        assertThrows(IllegalArgumentException.class, () -> service.getPatientAppointments(0));
+        var invalid = assertThrows(IllegalArgumentException.class, () -> service.getAppointment(0));
+        assertEquals("Invalid appointment ID", invalid.getMessage());
+        var missing = assertThrows(IllegalArgumentException.class, () -> service.getAppointment(99));
+        assertEquals("Appointment not found", missing.getMessage());
+    }
 }
