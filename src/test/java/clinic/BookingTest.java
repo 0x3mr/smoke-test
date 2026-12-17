@@ -65,4 +65,20 @@ class BookingTest extends ClinicFixture {
         assertTrue(replacement.isActive());
         assertNotEquals(first.getId(), replacement.getId());
     }
+
+    @Test
+    void rejectsSameDoctorAndTimeForDifferentPatients() {
+        service.bookAppointment(10, 1, slot);
+
+        assertThrows(IllegalArgumentException.class, () -> service.bookAppointment(20, 1, slot));
+        assertTrue(service.getPatientAppointments(20).isEmpty());
+    }
+
+    @Test
+    void rejectsSamePatientAndTimeForDifferentDoctors() {
+        service.bookAppointment(10, 1, slot);
+
+        assertThrows(IllegalArgumentException.class, () -> service.bookAppointment(10, 2, slot));
+        assertEquals(1, service.getPatientAppointments(10).size());
+    }
 }
