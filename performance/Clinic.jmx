@@ -22,9 +22,36 @@
           <stringProp name="cacheKey">true</stringProp>
           <stringProp name="filename"></stringProp>
           <stringProp name="parameters"></stringProp>
-          <stringProp name="script"><![CDATA[import clinic.service.AppointmentService
-// TODO: Implement one isolated workflow and assert its final state.
-throw new IllegalStateException("Replace the starter sampler before collecting results")]]></stringProp>
+          <stringProp name="script"><![CDATA[import clinic.model.AppointmentStatus
+import clinic.repository.InMemoryAppointmentRepository
+import clinic.repository.InMemoryDoctorRepository
+import clinic.service.AppointmentService
+import java.time.Clock
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+
+def now = LocalDateTime.of(2026, 12, 17, 10, 0)
+def clock = Clock.fixed(now.toInstant(ZoneOffset.UTC), ZoneOffset.UTC)
+def service = new AppointmentService(new InMemoryAppointmentRepository(),
+                                     new InMemoryDoctorRepository(), clock)
+int patientId = 42
+int doctorId = 1
+def slot = now.plusHours(4)
+
+def booked = service.bookAppointment(patientId, doctorId, slot)
+if (booked == null || booked.id <= 0 || booked.status != AppointmentStatus.BOOKED) {
+    throw new IllegalStateException("Expected a new booked appointment, got " + booked)
+}
+
+int id = booked.id
+service.confirmAppointment(id)
+def visit = service.getAppointment(id)
+if (visit == null || visit.id != id || visit.patientId != patientId ||
+        visit.doctorId != doctorId || visit.dateTime != slot ||
+        visit.status != AppointmentStatus.CONFIRMED) {
+    throw new IllegalStateException("Unexpected appointment after confirmation: " + visit)
+}
+]]></stringProp>
         </JSR223Sampler>
         <hashTree/>
       </hashTree>
