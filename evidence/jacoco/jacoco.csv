@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+ClinicAppointmentSystem,clinic.service,AppointmentService,0,466,0,86,0,116,0,57,0,14
+ClinicAppointmentSystem,clinic.model,Appointment,24,65,4,10,3,19,5,12,1,9
+ClinicAppointmentSystem,clinic.model,Doctor,23,39,5,5,4,13,6,5,1,5
+ClinicAppointmentSystem,clinic.model,AppointmentStatus,0,33,0,0,0,6,0,1,0,1
+ClinicAppointmentSystem,clinic.ui,ConsoleApplication,191,123,10,6,60,40,17,7,8,4
+ClinicAppointmentSystem,clinic.repository,InMemoryDoctorRepository,0,78,0,4,0,13,0,5,0,3
+ClinicAppointmentSystem,clinic.repository,InMemoryAppointmentRepository,5,53,1,5,1,13,1,7,0,5
+ClinicAppointmentSystem,clinic,Main,8,0,0,0,3,0,2,0,2,0

@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppointmentService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ClinicAppointmentSystem</a> &gt; <a href="index.source.html" class="el_package">clinic.service</a> &gt; <span class="el_source">AppointmentService.java</span></div><h1>AppointmentService.java</h1><pre class="source lang-java linenums">package clinic.service;
+
+import clinic.model.Appointment;
+import clinic.model.AppointmentStatus;
+import clinic.model.Doctor;
+import clinic.repository.AppointmentRepository;
+import clinic.repository.DoctorRepository;
+
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public class AppointmentService {
+
+    private static final int MAX_ACTIVE_APPOINTMENTS = 3;
+    private static final int MIN_CANCELLATION_HOURS = 2;
+
+    private final AppointmentRepository appointmentRepository;
+    private final DoctorRepository doctorRepository;
+    private final Clock clock;
+
+    public AppointmentService(
+            AppointmentRepository appointmentRepository,
+            DoctorRepository doctorRepository,
+<span class="fc" id="L25">            Clock clock) {</span>
+
+<span class="fc" id="L27">        this.appointmentRepository = appointmentRepository;</span>
+<span class="fc" id="L28">        this.doctorRepository = doctorRepository;</span>
+<span class="fc" id="L29">        this.clock = clock;</span>
+<span class="fc" id="L30">    }</span>
+
+    public Appointment bookAppointment(
+            int patientId,
+            int doctorId,
+            LocalDateTime dateTime) {
+
+<span class="fc bfc" id="L37" title="All 6 branches covered.">        if (patientId &lt;= 0 || doctorId &lt;= 0 || dateTime == null) {</span>
+<span class="fc" id="L38">            throw new IllegalArgumentException(&quot;Invalid booking information&quot;);</span>
+        }
+
+<span class="fc" id="L41">        Doctor doctor = doctorRepository.findById(doctorId);</span>
+
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (doctor == null) {</span>
+<span class="fc" id="L44">            throw new IllegalArgumentException(&quot;Doctor does not exist&quot;);</span>
+        }
+
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (!doctor.isAvailable()) {</span>
+<span class="fc" id="L48">            throw new IllegalArgumentException(&quot;Doctor is currently unavailable&quot;);</span>
+        }
+
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (!dateTime.isAfter(now())) {</span>
+<span class="fc" id="L52">            throw new IllegalArgumentException(&quot;Appointment must be in the future&quot;);</span>
+        }
+
+<span class="fc" id="L55">        List&lt;Appointment&gt; appointments = appointmentRepository.findAll();</span>
+
+<span class="fc" id="L57">        long activeCount = appointments.stream()</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">                .filter(a -&gt; a.getPatientId() == patientId)</span>
+<span class="fc" id="L59">                .filter(Appointment::isActive)</span>
+<span class="fc" id="L60">                .count();</span>
+
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (activeCount &gt;= MAX_ACTIVE_APPOINTMENTS) {</span>
+<span class="fc" id="L63">            throw new IllegalArgumentException(</span>
+                    &quot;Maximum active appointments limit reached&quot;);
+        }
+
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (hasDoctorConflict(doctorId, dateTime, -1)) {</span>
+<span class="fc" id="L68">            throw new IllegalArgumentException(</span>
+                    &quot;Doctor already has an appointment at this time&quot;);
+        }
+
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if (hasPatientConflict(patientId, dateTime, -1)) {</span>
+<span class="fc" id="L73">            throw new IllegalArgumentException(</span>
+                    &quot;Patient already has another appointment at this time&quot;);
+        }
+
+<span class="fc" id="L77">        Appointment appointment = new Appointment(</span>
+<span class="fc" id="L78">                appointmentRepository.generateId(),</span>
+                patientId,
+                doctorId,
+                dateTime
+        );
+
+<span class="fc" id="L84">        appointmentRepository.save(appointment);</span>
+
+<span class="fc" id="L86">        return appointment;</span>
+    }
+
+    public Appointment getAppointment(int appointmentId) {
+
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (appointmentId &lt;= 0) {</span>
+<span class="fc" id="L92">            throw new IllegalArgumentException(&quot;Invalid appointment ID&quot;);</span>
+        }
+
+<span class="fc" id="L95">        Appointment appointment =</span>
+<span class="fc" id="L96">                appointmentRepository.findById(appointmentId);</span>
+
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (appointment == null) {</span>
+<span class="fc" id="L99">            throw new IllegalArgumentException(&quot;Appointment not found&quot;);</span>
+        }
+
+<span class="fc" id="L102">        return appointment;</span>
+    }
+
+    public List&lt;Appointment&gt; getPatientAppointments(int patientId) {
+
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        if (patientId &lt;= 0) {</span>
+<span class="fc" id="L108">            throw new IllegalArgumentException(&quot;Invalid patient ID&quot;);</span>
+        }
+
+<span class="fc" id="L111">        return appointmentRepository.findAll()</span>
+<span class="fc" id="L112">                .stream()</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">                .filter(a -&gt; a.getPatientId() == patientId)</span>
+<span class="fc" id="L114">                .toList();</span>
+    }
+
+
+    public void confirmAppointment(int appointmentId) {
+
+<span class="fc" id="L120">        Appointment appointment = getAppointment(appointmentId);</span>
+
+<span class="fc bfc" id="L122" title="All 2 branches covered.">        if (appointment.getStatus() != AppointmentStatus.BOOKED) {</span>
+<span class="fc" id="L123">            throw new IllegalArgumentException(</span>
+                    &quot;Only booked appointments can be confirmed&quot;);
+        }
+
+<span class="fc bfc" id="L127" title="All 2 branches covered.">        if (!appointment.getDateTime().isAfter(now())) {</span>
+<span class="fc" id="L128">            throw new IllegalArgumentException(</span>
+                    &quot;Past appointments cannot be confirmed&quot;);
+        }
+
+<span class="fc" id="L132">        appointment.setStatus(AppointmentStatus.CONFIRMED);</span>
+<span class="fc" id="L133">    }</span>
+
+
+    public void cancelAppointment(int appointmentId) {
+
+<span class="fc" id="L138">        Appointment appointment = getAppointment(appointmentId);</span>
+
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        if (appointment.getStatus() == AppointmentStatus.CANCELLED</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">                || appointment.getStatus() == AppointmentStatus.COMPLETED) {</span>
+
+<span class="fc" id="L143">            throw new IllegalArgumentException(</span>
+                    &quot;This appointment cannot be cancelled&quot;);
+        }
+
+<span class="fc bfc" id="L147" title="All 2 branches covered.">        if (appointment.getStatus() == AppointmentStatus.CHECKED_IN) {</span>
+<span class="fc" id="L148">            throw new IllegalArgumentException(</span>
+                    &quot;Checked-in appointment cannot be cancelled&quot;);
+        }
+
+<span class="fc" id="L152">        LocalDateTime deadline =</span>
+<span class="fc" id="L153">                appointment.getDateTime().minusHours(MIN_CANCELLATION_HOURS);</span>
+
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        if (now().isAfter(deadline)) {</span>
+<span class="fc" id="L156">            throw new IllegalArgumentException(</span>
+                    &quot;Cancellation must be at least 2 hours before appointment&quot;);
+        }
+
+<span class="fc" id="L160">        appointment.setStatus(AppointmentStatus.CANCELLED);</span>
+<span class="fc" id="L161">    }</span>
+
+
+    public void rescheduleAppointment(
+            int appointmentId,
+            LocalDateTime newDateTime) {
+
+<span class="fc" id="L168">        Appointment appointment = getAppointment(appointmentId);</span>
+
+<span class="fc bfc" id="L170" title="All 2 branches covered.">        if (newDateTime == null) {</span>
+<span class="fc" id="L171">            throw new IllegalArgumentException(&quot;New date is required&quot;);</span>
+        }
+
+<span class="fc bfc" id="L174" title="All 2 branches covered.">        if (!appointment.isActive()</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">                || appointment.getStatus() == AppointmentStatus.CHECKED_IN) {</span>
+
+<span class="fc" id="L177">            throw new IllegalArgumentException(</span>
+                    &quot;This appointment cannot be rescheduled&quot;);
+        }
+
+<span class="fc" id="L181">        LocalDateTime deadline =</span>
+<span class="fc" id="L182">                appointment.getDateTime().minusHours(MIN_CANCELLATION_HOURS);</span>
+
+<span class="fc bfc" id="L184" title="All 2 branches covered.">        if (now().isAfter(deadline)) {</span>
+<span class="fc" id="L185">            throw new IllegalArgumentException(</span>
+                    &quot;Rescheduling is not allowed within 2 hours of appointment&quot;);
+        }
+
+<span class="fc bfc" id="L189" title="All 2 branches covered.">        if (!newDateTime.isAfter(now())) {</span>
+<span class="fc" id="L190">            throw new IllegalArgumentException(</span>
+                    &quot;New appointment must be in the future&quot;);
+        }
+
+<span class="fc bfc" id="L194" title="All 2 branches covered.">        if (newDateTime.equals(appointment.getDateTime())) {</span>
+<span class="fc" id="L195">            throw new IllegalArgumentException(</span>
+                    &quot;New appointment time must be different&quot;);
+        }
+
+<span class="fc bfc" id="L199" title="All 2 branches covered.">        if (hasDoctorConflict(</span>
+<span class="fc" id="L200">                appointment.getDoctorId(),</span>
+                newDateTime,
+                appointmentId)) {
+
+<span class="fc" id="L204">            throw new IllegalArgumentException(</span>
+                    &quot;Doctor is not available at the new time&quot;);
+        }
+
+<span class="fc bfc" id="L208" title="All 2 branches covered.">        if (hasPatientConflict(</span>
+<span class="fc" id="L209">                appointment.getPatientId(),</span>
+                newDateTime,
+                appointmentId)) {
+
+<span class="fc" id="L213">            throw new IllegalArgumentException(</span>
+                    &quot;Patient already has another appointment at the new time&quot;);
+        }
+
+<span class="fc" id="L217">        appointment.setDateTime(newDateTime);</span>
+<span class="fc" id="L218">    }</span>
+
+
+    public void checkIn(int appointmentId) {
+
+<span class="fc" id="L223">        Appointment appointment = getAppointment(appointmentId);</span>
+
+<span class="fc bfc" id="L225" title="All 2 branches covered.">        if (appointment.getStatus() != AppointmentStatus.CONFIRMED) {</span>
+<span class="fc" id="L226">            throw new IllegalArgumentException(</span>
+                    &quot;Only confirmed appointments can be checked in&quot;);
+        }
+
+<span class="fc bfc" id="L230" title="All 2 branches covered.">        if (now().isBefore(appointment.getDateTime().minusMinutes(30))) {</span>
+<span class="fc" id="L231">            throw new IllegalArgumentException(</span>
+                    &quot;Check-in is allowed only 30 minutes before appointment&quot;);
+        }
+
+<span class="fc bfc" id="L235" title="All 2 branches covered.">        if (now().isAfter(appointment.getDateTime().plusMinutes(15))) {</span>
+<span class="fc" id="L236">            throw new IllegalArgumentException(</span>
+                    &quot;Check-in time has expired&quot;);
+        }
+
+<span class="fc" id="L240">        appointment.setStatus(AppointmentStatus.CHECKED_IN);</span>
+<span class="fc" id="L241">    }</span>
+
+    public void completeAppointment(int appointmentId) {
+
+<span class="fc" id="L245">        Appointment appointment = getAppointment(appointmentId);</span>
+
+<span class="fc bfc" id="L247" title="All 2 branches covered.">        if (appointment.getStatus() != AppointmentStatus.CHECKED_IN) {</span>
+<span class="fc" id="L248">            throw new IllegalArgumentException(</span>
+                    &quot;Only checked-in appointments can be completed&quot;);
+        }
+
+<span class="fc bfc" id="L252" title="All 2 branches covered.">        if (now().isBefore(appointment.getDateTime())) {</span>
+<span class="fc" id="L253">            throw new IllegalArgumentException(</span>
+                    &quot;Appointment cannot be completed before its scheduled time&quot;);
+        }
+
+<span class="fc" id="L257">        appointment.setStatus(AppointmentStatus.COMPLETED);</span>
+<span class="fc" id="L258">    }</span>
+
+
+    private boolean hasDoctorConflict(
+            int doctorId,
+            LocalDateTime dateTime,
+            int excludedAppointmentId) {
+
+<span class="fc bfc" id="L266" title="All 2 branches covered.">        for (Appointment appointment : appointmentRepository.findAll()) {</span>
+
+<span class="fc bfc" id="L268" title="All 2 branches covered.">            if (appointment.getId() != excludedAppointmentId</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">                    &amp;&amp; appointment.getDoctorId() == doctorId</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">                    &amp;&amp; appointment.getDateTime().equals(dateTime)</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">                    &amp;&amp; appointment.isActive()) {</span>
+
+<span class="fc" id="L273">                return true;</span>
+            }
+<span class="fc" id="L275">        }</span>
+
+<span class="fc" id="L277">        return false;</span>
+    }
+
+    private boolean hasPatientConflict(
+            int patientId,
+            LocalDateTime dateTime,
+            int excludedAppointmentId) {
+
+<span class="fc bfc" id="L285" title="All 2 branches covered.">        for (Appointment appointment : appointmentRepository.findAll()) {</span>
+
+<span class="fc bfc" id="L287" title="All 2 branches covered.">            if (appointment.getId() != excludedAppointmentId</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">                    &amp;&amp; appointment.getPatientId() == patientId</span>
+<span class="fc bfc" id="L289" title="All 2 branches covered.">                    &amp;&amp; appointment.getDateTime().equals(dateTime)</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">                    &amp;&amp; appointment.isActive()) {</span>
+
+<span class="fc" id="L292">                return true;</span>
+            }
+<span class="fc" id="L294">        }</span>
+
+<span class="fc" id="L296">        return false;</span>
+    }
+
+    private LocalDateTime now() {
+<span class="fc" id="L300">        return LocalDateTime.now(clock);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

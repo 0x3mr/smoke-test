@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InMemoryDoctorRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ClinicAppointmentSystem</a> &gt; <a href="index.source.html" class="el_package">clinic.repository</a> &gt; <span class="el_source">InMemoryDoctorRepository.java</span></div><h1>InMemoryDoctorRepository.java</h1><pre class="source lang-java linenums">package clinic.repository;
+
+import clinic.model.Doctor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class InMemoryDoctorRepository implements DoctorRepository {
+
+<span class="fc" id="L10">    private final List&lt;Doctor&gt; doctors = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L12">    public InMemoryDoctorRepository() {</span>
+
+<span class="fc" id="L14">        doctors.add(new Doctor(1, &quot;Sara&quot;, &quot;Cardiology&quot;, true));</span>
+<span class="fc" id="L15">        doctors.add(new Doctor(2, &quot;Omar&quot;, &quot;Dentistry&quot;, true));</span>
+<span class="fc" id="L16">        doctors.add(new Doctor(3, &quot;Mariam&quot;, &quot;Dermatology&quot;, true));</span>
+<span class="fc" id="L17">        doctors.add(new Doctor(4, &quot;Ali&quot;, &quot;Neurology&quot;, false));</span>
+<span class="fc" id="L18">    }</span>
+
+    @Override
+    public Doctor findById(int doctorId) {
+
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        for (Doctor doctor : doctors) {</span>
+
+<span class="fc bfc" id="L25" title="All 2 branches covered.">            if (doctor.getId() == doctorId) {</span>
+<span class="fc" id="L26">                return doctor;</span>
+            }
+<span class="fc" id="L28">        }</span>
+
+<span class="fc" id="L30">        return null;</span>
+    }
+
+    @Override
+    public List&lt;Doctor&gt; findAll() {
+
+<span class="fc" id="L36">        return new ArrayList&lt;&gt;(doctors);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

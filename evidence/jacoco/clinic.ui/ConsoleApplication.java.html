@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConsoleApplication.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ClinicAppointmentSystem</a> &gt; <a href="index.source.html" class="el_package">clinic.ui</a> &gt; <span class="el_source">ConsoleApplication.java</span></div><h1>ConsoleApplication.java</h1><pre class="source lang-java linenums">package clinic.ui;
+
+import clinic.model.Appointment;
+import clinic.model.Doctor;
+import clinic.repository.*;
+import clinic.service.AppointmentService;
+
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Scanner;
+
+<span class="fc" id="L13">public class ConsoleApplication {</span>
+
+<span class="fc" id="L15">    private final Scanner scanner = new Scanner(System.in);</span>
+
+<span class="fc" id="L17">    private final DoctorRepository doctorRepository =</span>
+            new InMemoryDoctorRepository();
+
+<span class="fc" id="L20">    private final AppointmentRepository appointmentRepository =</span>
+            new InMemoryAppointmentRepository();
+
+<span class="fc" id="L23">    private final AppointmentService service =</span>
+            new AppointmentService(
+                    appointmentRepository,
+                    doctorRepository,
+<span class="fc" id="L27">                    Clock.systemDefaultZone()</span>
+            );
+
+    public void start() {
+
+<span class="fc" id="L32">        boolean running = true;</span>
+
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        while (running) {</span>
+
+<span class="fc" id="L36">            printMenu();</span>
+
+<span class="fc" id="L38">            String choice = scanner.nextLine().trim();</span>
+
+<span class="pc bpc" id="L40" title="7 of 10 branches missed.">            switch (choice) {</span>
+
+<span class="nc" id="L42">                case &quot;1&quot; -&gt; showDoctors();</span>
+<span class="nc" id="L43">                case &quot;2&quot; -&gt; bookAppointment();</span>
+<span class="fc" id="L44">                case &quot;3&quot; -&gt; viewAppointments();</span>
+<span class="nc" id="L45">                case &quot;4&quot; -&gt; confirmAppointment();</span>
+<span class="nc" id="L46">                case &quot;5&quot; -&gt; cancelAppointment();</span>
+<span class="nc" id="L47">                case &quot;6&quot; -&gt; rescheduleAppointment();</span>
+<span class="nc" id="L48">                case &quot;7&quot; -&gt; checkIn();</span>
+<span class="nc" id="L49">                case &quot;8&quot; -&gt; completeAppointment();</span>
+
+                case &quot;0&quot; -&gt; {
+<span class="fc" id="L52">                    running = false;</span>
+<span class="fc" id="L53">                    System.out.println(&quot;Goodbye!&quot;);</span>
+<span class="fc" id="L54">                }</span>
+
+<span class="fc" id="L56">                default -&gt; System.out.println(&quot;Invalid menu choice.&quot;);</span>
+            }
+<span class="fc" id="L58">        }</span>
+<span class="fc" id="L59">    }</span>
+
+    private void printMenu() {
+
+<span class="fc" id="L63">        System.out.println(&quot;\n===== CLINIC APPOINTMENT SYSTEM =====&quot;);</span>
+<span class="fc" id="L64">        System.out.println(&quot;1. Show Doctors&quot;);</span>
+<span class="fc" id="L65">        System.out.println(&quot;2. Book Appointment&quot;);</span>
+<span class="fc" id="L66">        System.out.println(&quot;3. View Patient Appointments&quot;);</span>
+<span class="fc" id="L67">        System.out.println(&quot;4. Confirm Appointment&quot;);</span>
+<span class="fc" id="L68">        System.out.println(&quot;5. Cancel Appointment&quot;);</span>
+<span class="fc" id="L69">        System.out.println(&quot;6. Reschedule Appointment&quot;);</span>
+<span class="fc" id="L70">        System.out.println(&quot;7. Check In&quot;);</span>
+<span class="fc" id="L71">        System.out.println(&quot;8. Complete Appointment&quot;);</span>
+<span class="fc" id="L72">        System.out.println(&quot;0. Exit&quot;);</span>
+<span class="fc" id="L73">        System.out.print(&quot;Choose: &quot;);</span>
+<span class="fc" id="L74">    }</span>
+
+    private void showDoctors() {
+
+<span class="nc bnc" id="L78" title="All 2 branches missed.">        for (Doctor doctor : doctorRepository.findAll()) {</span>
+<span class="nc" id="L79">            System.out.println(doctor);</span>
+<span class="nc" id="L80">        }</span>
+<span class="nc" id="L81">    }</span>
+
+    private void bookAppointment() {
+
+        try {
+
+<span class="nc" id="L87">            System.out.print(&quot;Patient ID: &quot;);</span>
+<span class="nc" id="L88">            int patientId = Integer.parseInt(scanner.nextLine());</span>
+
+<span class="nc" id="L90">            showDoctors();</span>
+
+<span class="nc" id="L92">            System.out.print(&quot;Doctor ID: &quot;);</span>
+<span class="nc" id="L93">            int doctorId = Integer.parseInt(scanner.nextLine());</span>
+
+<span class="nc" id="L95">            System.out.print(&quot;Date (yyyy-MM-ddTHH:mm): &quot;);</span>
+<span class="nc" id="L96">            LocalDateTime dateTime =</span>
+<span class="nc" id="L97">                    LocalDateTime.parse(scanner.nextLine());</span>
+
+<span class="nc" id="L99">            Appointment appointment =</span>
+<span class="nc" id="L100">                    service.bookAppointment(patientId, doctorId, dateTime);</span>
+
+<span class="nc" id="L102">            System.out.println(&quot;Booking successful!&quot;);</span>
+<span class="nc" id="L103">            System.out.println(appointment);</span>
+
+<span class="nc" id="L105">        } catch (Exception e) {</span>
+<span class="nc" id="L106">            System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L107">        }</span>
+<span class="nc" id="L108">    }</span>
+
+    private void viewAppointments() {
+
+        try {
+
+<span class="fc" id="L114">            System.out.print(&quot;Patient ID: &quot;);</span>
+<span class="fc" id="L115">            int patientId = Integer.parseInt(scanner.nextLine());</span>
+
+<span class="fc" id="L117">            List&lt;Appointment&gt; appointments =</span>
+<span class="fc" id="L118">                    service.getPatientAppointments(patientId);</span>
+
+<span class="pc bpc" id="L120" title="1 of 2 branches missed.">            if (appointments.isEmpty()) {</span>
+<span class="fc" id="L121">                System.out.println(&quot;No appointments found.&quot;);</span>
+<span class="fc" id="L122">                return;</span>
+            }
+
+<span class="nc" id="L125">            appointments.forEach(System.out::println);</span>
+
+<span class="fc" id="L127">        } catch (Exception e) {</span>
+<span class="fc" id="L128">            System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L129">        }</span>
+<span class="fc" id="L130">    }</span>
+
+    private void confirmAppointment() {
+
+<span class="nc" id="L134">        executeAppointmentAction(</span>
+                &quot;Appointment ID: &quot;,
+<span class="nc" id="L136">                service::confirmAppointment,</span>
+                &quot;Appointment confirmed.&quot;
+        );
+<span class="nc" id="L139">    }</span>
+
+    private void cancelAppointment() {
+
+<span class="nc" id="L143">        executeAppointmentAction(</span>
+                &quot;Appointment ID: &quot;,
+<span class="nc" id="L145">                service::cancelAppointment,</span>
+                &quot;Appointment cancelled.&quot;
+        );
+<span class="nc" id="L148">    }</span>
+
+    private void checkIn() {
+
+<span class="nc" id="L152">        executeAppointmentAction(</span>
+                &quot;Appointment ID: &quot;,
+<span class="nc" id="L154">                service::checkIn,</span>
+                &quot;Check-in successful.&quot;
+        );
+<span class="nc" id="L157">    }</span>
+
+    private void completeAppointment() {
+
+<span class="nc" id="L161">        executeAppointmentAction(</span>
+                &quot;Appointment ID: &quot;,
+<span class="nc" id="L163">                service::completeAppointment,</span>
+                &quot;Appointment completed.&quot;
+        );
+<span class="nc" id="L166">    }</span>
+
+    private void rescheduleAppointment() {
+
+        try {
+
+<span class="nc" id="L172">            System.out.print(&quot;Appointment ID: &quot;);</span>
+<span class="nc" id="L173">            int id = Integer.parseInt(scanner.nextLine());</span>
+
+<span class="nc" id="L175">            System.out.print(&quot;New date (yyyy-MM-ddTHH:mm): &quot;);</span>
+<span class="nc" id="L176">            LocalDateTime dateTime =</span>
+<span class="nc" id="L177">                    LocalDateTime.parse(scanner.nextLine());</span>
+
+<span class="nc" id="L179">            service.rescheduleAppointment(id, dateTime);</span>
+
+<span class="nc" id="L181">            System.out.println(&quot;Appointment rescheduled.&quot;);</span>
+
+<span class="nc" id="L183">        } catch (Exception e) {</span>
+<span class="nc" id="L184">            System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L185">        }</span>
+<span class="nc" id="L186">    }</span>
+
+    private void executeAppointmentAction(
+            String prompt,
+            java.util.function.IntConsumer action,
+            String successMessage) {
+
+        try {
+
+<span class="nc" id="L195">            System.out.print(prompt);</span>
+<span class="nc" id="L196">            int id = Integer.parseInt(scanner.nextLine());</span>
+
+<span class="nc" id="L198">            action.accept(id);</span>
+
+<span class="nc" id="L200">            System.out.println(successMessage);</span>
+
+<span class="nc" id="L202">        } catch (Exception e) {</span>
+<span class="nc" id="L203">            System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L204">        }</span>
+<span class="nc" id="L205">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
