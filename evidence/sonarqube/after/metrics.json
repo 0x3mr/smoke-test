@@ -1,0 +1,625 @@
+{
+  "computeEngineTask": {
+    "id": "a0972e69-0336-492f-9359-c742113e1237",
+    "type": "REPORT",
+    "componentId": "57755494-99d9-4ca5-97b5-a6e365529779",
+    "componentKey": "clinic-appointment-sonarqube-bonus",
+    "componentName": "Clinic Appointment Management System",
+    "componentQualifier": "TRK",
+    "analysisId": "7ca0ddc9-da38-47ca-938d-e27b3e717720",
+    "status": "SUCCESS",
+    "submittedAt": "2026-12-20T22:19:36+0000",
+    "submitterLogin": "admin",
+    "startedAt": "2026-12-20T22:19:37+0000",
+    "executedAt": "2026-12-20T22:19:38+0000",
+    "executionTimeMs": 1065,
+    "hasScannerContext": true,
+    "warningCount": 0,
+    "warnings": [],
+    "infoMessages": []
+  },
+  "measures": {
+    "component": {
+      "key": "clinic-appointment-sonarqube-bonus",
+      "name": "Clinic Appointment Management System",
+      "qualifier": "TRK",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "78.7",
+          "bestValue": false
+        },
+        {
+          "metric": "reliability_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "code_smells",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "duplicated_lines_density",
+          "value": "0.0",
+          "bestValue": true
+        },
+        {
+          "metric": "duplicated_lines",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "security_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "violations",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "software_quality_security_issues",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "security_hotspots",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "sqale_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "alert_status",
+          "value": "OK"
+        },
+        {
+          "metric": "bugs",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "291"
+        },
+        {
+          "metric": "uncovered_conditions",
+          "value": "20",
+          "bestValue": false
+        },
+        {
+          "metric": "software_quality_reliability_issues",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "branch_coverage",
+          "value": "85.3",
+          "bestValue": false
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "71",
+          "bestValue": false
+        },
+        {
+          "metric": "duplicated_blocks",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "557"
+        },
+        {
+          "metric": "software_quality_maintainability_issues",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "vulnerabilities",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "conditions_to_cover",
+          "value": "136"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "75.6",
+          "bestValue": false
+        }
+      ]
+    }
+  },
+  "qualityGate": {
+    "projectStatus": {
+      "status": "OK",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_violations",
+          "comparator": "GT",
+          "errorThreshold": "0",
+          "actualValue": "0"
+        }
+      ],
+      "ignoredConditions": false,
+      "period": {
+        "mode": "PREVIOUS_VERSION",
+        "date": "2026-12-20T22:17:27+0000"
+      },
+      "caycStatus": "compliant"
+    }
+  },
+  "qualityProfiles": {
+    "profiles": [
+      {
+        "key": "d54ee452-b788-46e5-be74-73c03c4c8133",
+        "name": "Sonar way core",
+        "language": "azureresourcemanager",
+        "languageName": "Azure Resource Manager",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 27,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "ef3ffb5e-bab1-45e6-a705-19bf9fa45089",
+        "name": "Sonar way core",
+        "language": "cloudformation",
+        "languageName": "CloudFormation",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 22,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "f02dc737-e585-4f4c-8eeb-854398d906d6",
+        "name": "Sonar way core",
+        "language": "cs",
+        "languageName": "C#",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 121,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "8bcdd9f8-0165-4bbb-a53f-2ea077d511bd",
+        "name": "Sonar way core",
+        "language": "css",
+        "languageName": "CSS",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 30,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "2f3ad02b-3108-42c0-aca3-f3df0b624f1d",
+        "name": "Sonar way core",
+        "language": "docker",
+        "languageName": "Docker",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 18,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "9d34adea-f0e9-4412-9ea6-f0e343c3aa1d",
+        "name": "Sonar way core",
+        "language": "flex",
+        "languageName": "Flex",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 11,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "acc87cfa-366a-429d-b02c-82fcc5713d20",
+        "name": "Sonar way core",
+        "language": "go",
+        "languageName": "Go",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 6,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "50235e8d-986e-42a0-aa0d-c477b2b114b6",
+        "name": "Sonar way core",
+        "language": "ipynb",
+        "languageName": "IPython Notebooks",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 233,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "dcdd4242-e030-4e67-a2df-3ba8b8d268c9",
+        "name": "Sonar way core",
+        "language": "java",
+        "languageName": "Java",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 263,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "lastUsed": "2026-12-20T22:19:32+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "d20b0e56-51a7-4fbd-acb4-9408df3d3626",
+        "name": "Sonar way core",
+        "language": "js",
+        "languageName": "JavaScript",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 200,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "a2e388c2-fbc1-4019-8141-7f7549eed398",
+        "name": "Sonar way comprehensive",
+        "language": "json",
+        "languageName": "JSON",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 0,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "455706dd-c018-4ee6-8b0b-514565902adb",
+        "name": "Sonar way comprehensive",
+        "language": "jsp",
+        "languageName": "JSP",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 0,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "be616ae0-0e8c-43ec-8b6a-cb89b233486d",
+        "name": "Sonar way core",
+        "language": "kotlin",
+        "languageName": "Kotlin",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 54,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "05ff4919-e9d2-489c-8c8b-336509d3f9ce",
+        "name": "Sonar way core",
+        "language": "kubernetes",
+        "languageName": "Kubernetes",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 18,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "6f933f57-66b1-459f-b7f0-c2bfc540a275",
+        "name": "Sonar way core",
+        "language": "php",
+        "languageName": "PHP",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 78,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "e5b6812d-e878-47bd-b029-fe7546591893",
+        "name": "Sonar way core",
+        "language": "py",
+        "languageName": "Python",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 235,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "cad2c660-57d1-450c-8975-791fcd8b309a",
+        "name": "Sonar way core",
+        "language": "secrets",
+        "languageName": "Secrets",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 30,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "f368cf25-f570-445b-807a-c306238cc636",
+        "name": "Sonar way core",
+        "language": "terraform",
+        "languageName": "Terraform",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 49,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "4b38be94-188a-4549-a4c5-c8dc3ed5adfa",
+        "name": "Sonar way core",
+        "language": "text",
+        "languageName": "Text",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 3,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "7f32fbd1-88d3-45fa-8ec4-45882184b795",
+        "name": "Sonar way core",
+        "language": "ts",
+        "languageName": "TypeScript",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 199,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "4db2b5c0-e08c-4846-919a-7dee6091a69f",
+        "name": "Sonar way core",
+        "language": "vbnet",
+        "languageName": "VB.NET",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 55,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "b04a43ad-ade7-45b4-b1f2-28444020de3d",
+        "name": "Sonar way core",
+        "language": "web",
+        "languageName": "HTML",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 36,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "2c05d45c-8b85-4245-b2ec-cf9dbbeea47a",
+        "name": "Sonar way core",
+        "language": "xml",
+        "languageName": "XML",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 20,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:24+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      },
+      {
+        "key": "79b293af-b1d1-4e72-81ab-282b45911c98",
+        "name": "Sonar way comprehensive",
+        "language": "yaml",
+        "languageName": "YAML",
+        "isInherited": false,
+        "isDefault": true,
+        "activeRuleCount": 0,
+        "activeDeprecatedRuleCount": 0,
+        "rulesUpdatedAt": "2026-12-20T22:16:23+0000",
+        "isBuiltIn": true,
+        "actions": {
+          "edit": false,
+          "setAsDefault": false,
+          "copy": true,
+          "associateProjects": false,
+          "delete": false
+        }
+      }
+    ],
+    "actions": {
+      "create": true
+    }
+  }
+}

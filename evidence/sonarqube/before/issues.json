@@ -1,0 +1,87 @@
+{
+  "total": 1,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 1
+  },
+  "effortTotal": 5,
+  "issues": [
+    {
+      "key": "ad1c2cc0-038f-4e13-9cd7-4df212001648",
+      "rule": "java:S2187",
+      "severity": "BLOCKER",
+      "component": "clinic-appointment-sonarqube-bonus:src/test/java/clinic/MutationRegressionTest.java",
+      "project": "clinic-appointment-sonarqube-bonus",
+      "line": 4,
+      "hash": "68e7c7f9903be831df505b970b3a9ecd",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 6,
+        "endOffset": 28
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add some tests to this class.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "134318070+0x3mr@users.noreply.github.com",
+      "tags": [
+        "junit",
+        "tests",
+        "unused",
+        "confusing"
+      ],
+      "creationDate": "2026-12-17T13:15:48+0000",
+      "updateDate": "2026-12-20T22:17:27+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TESTED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "clinic-appointment-sonarqube-bonus:src/test/java/clinic/MutationRegressionTest.java",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "MutationRegressionTest.java",
+      "longName": "src/test/java/clinic/MutationRegressionTest.java",
+      "path": "src/test/java/clinic/MutationRegressionTest.java"
+    },
+    {
+      "key": "clinic-appointment-sonarqube-bonus",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "Clinic Appointment Management System",
+      "longName": "Clinic Appointment Management System"
+    }
+  ],
+  "rules": [
+    {
+      "key": "java:S2187",
+      "name": "TestCases should contain tests",
+      "lang": "java",
+      "status": "READY",
+      "langName": "Java"
+    }
+  ],
+  "facets": []
+}
